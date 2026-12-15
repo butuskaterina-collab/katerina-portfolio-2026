@@ -9,27 +9,38 @@ links:
   - { label: 'HSE Design: packaging', href: 'https://hsedesign.ru/project/5c41b7b104b149b390c6d2a0225ad1b2' }
 texts:
   about:
-    label: About the project
+    label: 'About the project'
     body: |-
-      Identity and branding — HSE School of Design, tutor — Vasily Shishkin, 2023. Packaging design — HSE School of Design, 2023.
+      Each emolla doll comes with an emotion diary. You can tell the doll things that feel difficult to say to another person. Reading past entries can help you notice which situations bring up similar feelings.
+  how:
+    label: 'How it works'
+    body: |-
+      Action. Squeeze, hug or hit the doll to express a feeling.
 
-      emolla are anti-stress dolls for psychological self-help. Together with an emotions diary they help to relieve stress and safely express emotions and feelings without harming yourself or others.
-  identity:
-    body: Identity
+      Dialogue. In the empty chair exercise, the doll stands in for another person. Say what you wanted to tell them but could not say at the time.
+
+      Reflection. Four prompts guide each diary entry. What happened? What came to mind? How did I feel? How did I respond?
   packaging:
-    label: Packaging
+    label: 'Packaging'
     body: |-
-      The dolls help to lower stress and anxiety and develop emotional intelligence and self-control.
+      Each package opens differently. The doll slides out in a tray, a paper band slips off the diary pouch, and two side panels unfold to reveal the introductory set.
   box:
-    body: '{01} Doll box'
+    label: '{01} Doll box'
+    body: |-
+      Pull the loop to slide the doll out of the box. The tray doubles as a stand. The product information is on the tag.
   diary:
-    body: '{02} Emotions diary'
+    label: '{02} Emotion diary'
+    body: |-
+      The A5 and A6 diaries come in resealable pouches. A removable band carries the product details. Once the band comes off, the pouch serves as a diary cover.
   sachet:
-    body: '{03} Aroma sachet'
+    label: '{03} Aroma sachets'
+    body: |-
+      One pack holds three scents. Each has its own label colour and symbol. Lavender comes in pink, verbena in ivory and patchouli in black. A sachet fits in the pocket on the back of the doll.
   set:
-    body: '{04} First-meeting set'
+    label: '{04} Introductory set'
+    body: |-
+      The box opens like a three-way mirror. The doll sits in the centre, with sachets on the left and a diary on the right. Size M comes with an A5 diary and size S with an A6 diary.
   comm:
-    body: Communication elements
-  extra:
-    body: Extras
+    body: |-
+      Brand communications
 ---

@@ -273,6 +273,10 @@ const sizes = {
   }
 
   .p-links {
+    display: grid;
+    row-gap: var(--ids__gap-s);
+    line-height: var(--ids__density);
+    overflow-wrap: anywhere;
     grid-column: 10 / span 3;
     grid-row: 3;
     /* верх «Ссылок» — на одной линии с первой строкой описания, как бы ни были длинны текст и список */

@@ -13,32 +13,45 @@ links:
   - { label: 'HSE Design: упаковка', href: 'https://hsedesign.ru/project/5c41b7b104b149b390c6d2a0225ad1b2' }
 texts:
   about:
-    label: О проекте
+    label: 'О проекте'
     body: |-
-      Айдентика и брендинг — Школа дизайна НИУ ВШЭ, куратор — Василий Шишкин, 2023. Дизайн упаковки — Школа дизайна НИУ ВШЭ, 2023.
+      В комплекте с каждой куклой emolla есть дневник эмоций. Кукле можно доверить то, что трудно сказать другому человеку, а к записям в дневнике вернуться позже и заметить, какие ситуации вызывают похожие чувства.
+  how:
+    label: 'Как это работает'
+    body: |-
+      Действие. Куклу можно мять, обнимать или бить, чтобы дать выход эмоциям.
 
-      emolla — антистресс-куклы для психологической самопомощи. Вместе с дневником эмоций они помогают избавиться от стресса и безопасно выразить эмоции и чувства, не причиняя вреда себе и окружающим.
-  identity:
-    body: Айдентика
+      Диалог. В упражнении «Пустой стул» кукла занимает место собеседника. Ей можно вслух сказать то, что не получилось сказать при встрече.
+
+      Анализ. В дневнике есть четыре поля по модели СМЭР. Что произошло? Какая мысль возникла? Что я почувствовал? Как отреагировал?
   packaging:
-    label: Упаковка
+    label: 'Упаковка'
     body: |-
-      Куклы помогают снизить стресс и тревогу и развивают эмоциональный интеллект и самоконтроль.
+      У каждой упаковки свой способ открывания. Из коробки выдвигается лоток, с дневника снимается бумажная лента, а у набора первой встречи раскрываются две боковые створки.
   box:
-    body: '{01} Бокс для кукол'
+    label: '{01} Бокс для кукол'
+    body: |-
+      За петлю можно вытянуть внутренний лоток вместе с куклой. Лоток остаётся подставкой для неё, а информацию о кукле можно найти в паспорте на бирке.
   diary:
-    body: '{02} Дневник эмоций'
+    label: '{02} Дневник эмоций'
+    body: |-
+      Дневники форматов А5 и А6 упакованы в плотные пакеты с застёжкой. Вся информация о продукте собрана на съёмной ленте. Без неё пакет можно использовать как чехол для дневника.
   sachet:
-    body: '{03} Арома-саше'
+    label: '{03} Аромасаше'
+    body: |-
+      В одной упаковке собраны три аромата. У каждого свой знак и цвет этикетки. У лаванды она розовая, у вербены молочная, у пачули чёрная. Саше помещается в кармашек на спине куклы.
   set:
-    body: '{04} Набор первой встречи'
+    label: '{04} Набор первой встречи'
+    body: |-
+      Коробка раскрывается как трюмо. В центре лежит кукла, слева аромасаше, справа дневник. Для куклы размера M предусмотрен дневник А5, для S предусмотрен А6.
   comm:
-    body: Элементы коммуникации
-  extra:
-    body: Дополнительно
+    body: |-
+      Элементы коммуникации
 gallery:
   - { layout: text, text: about }
-  - { layout: text, text: identity }
+  - { layout: text, text: how }
+  - { layout: full, images: [./images/range.jpg] }
+  - { layout: pair, images: [./images/doll-drawing.jpg, ./images/diary-drawing.jpg] }
   - { layout: full, images: [./images/02.jpg] }
   - { layout: full, images: [./images/03.jpg] }
   - { layout: full, images: [./images/04.jpg] }
@@ -55,26 +68,31 @@ gallery:
   - { layout: left, images: [./images/20.jpg] }
   - { layout: full, images: [./images/21.jpg] }
   - { layout: pair, images: [./images/24.jpg, ./images/25.jpg] }
-  - { layout: center, images: [./images/26.jpg] }
   - { layout: text, text: packaging }
   - { layout: full, images: [./images/31.jpg] }
   - { layout: text, text: box }
+  - { layout: pair, images: [./images/box-opening.jpg, ./images/box-net.jpg] }
   - { layout: pair, images: [./images/32.jpg, ./images/33.jpg] }
   - { layout: pair, images: [./images/34.jpg, ./images/35.jpg] }
   - { layout: text, text: diary }
+  - { layout: pair, images: [./images/diary-layers.jpg, ./images/diary-sleeve.jpg] }
   - { layout: pair, images: [./images/36.jpg, ./images/37.jpg] }
   - { layout: pair, images: [./images/38.jpg, ./images/39.jpg] }
   - { layout: text, text: sachet }
+  - { layout: pair, images: [./images/sachet-pouch.jpg, ./images/sachet-labels.jpg] }
   - { layout: full, images: [./images/40.jpg] }
   - { layout: pair, images: [./images/41.jpg, ./images/42.jpg] }
   - { layout: text, text: set }
+  - { layout: pair, images: [./images/kit-opening.jpg, ./images/kit-steps.jpg] }
+  - { layout: pair, images: [./images/kit-layout.jpg, ./images/kit-net.jpg] }
   - { layout: center, images: [./images/43.gif] }
   - { layout: full, images: [./images/44.jpg] }
   - { layout: pair, images: [./images/45.jpg, ./images/46.jpg] }
   - { layout: text, text: comm }
+  - { layout: center, images: [./images/stickers.jpg] }
   - { layout: center, images: [./images/47.gif] }
   - { layout: full, images: [./images/48.jpg] }
-  - { layout: right, images: [./images/49.jpg] }
-  - { layout: text, text: extra }
+  - { layout: pair, images: [./images/store-front.jpg, ./images/store-entrance.jpg] }
+  - { layout: center, images: [./images/laptop.png] }
   - { layout: full, images: [./images/50.jpg] }
 ---
