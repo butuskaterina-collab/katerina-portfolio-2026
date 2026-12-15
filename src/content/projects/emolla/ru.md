@@ -27,7 +27,11 @@ texts:
   packaging:
     label: 'Упаковка'
     body: |-
-      У каждой упаковки свой способ открывания. Из коробки выдвигается лоток, с дневника снимается бумажная лента, а у набора первой встречи раскрываются две боковые створки.
+      Иногда коробку из-под подарка хранишь дольше, чем сам подарок. В детстве в такие коробки складывали всё самое ценное, от красивых камешков до коллекции наклеек.
+
+      Мне хотелось вернуть это чувство в момент знакомства с emolla. Набор можно подарить прямо в боксе-трюмо. Когда раскрываешь створки, видишь куклу в центре, а по бокам находишь дневник и аромасаше.
+
+      У каждого предмета есть своё место и после распаковки. Трюмо можно оставить открытым на полке, а со временем собрать рядом несколько кукол, каждую в своём боксе.
   box:
     label: '{01} Бокс для кукол'
     body: |-
@@ -58,11 +62,11 @@ gallery:
   - { layout: pair, images: [./images/05.jpg, ./images/06.jpg] }
   - { layout: pair, images: [./images/07.jpg, ./images/08.jpg] }
   - { layout: pair, images: [./images/09.jpg, ./images/10.jpg] }
-  - { layout: pair, images: [./images/11.webp, ./images/12.jpg] }
-  - { layout: full, images: [./images/13.jpg] }
-  - { layout: full, images: [./images/14.jpg] }
+  - { layout: full, images: [./images/11.webp] }
+  - { layout: full, images: [./images/12.jpg] }
+  - { layout: pair, images: [./images/13.jpg, ./images/14.jpg] }
   - { layout: full, images: [./images/15.jpg] }
-  - { layout: right, images: [./images/16.jpg] }
+  - { layout: center, backdrop: charcoal, images: [./images/16.jpg] }
   - { layout: pair, images: [./images/17.jpg, ./images/18.jpg] }
   - { layout: full, images: [./images/19.jpg] }
   - { layout: left, images: [./images/20.jpg] }
@@ -80,17 +84,16 @@ gallery:
   - { layout: pair, images: [./images/38.jpg, ./images/39.jpg] }
   - { layout: text, text: sachet }
   - { layout: pair, images: [./images/sachet-pouch.jpg, ./images/sachet-labels.jpg] }
-  - { layout: full, images: [./images/40.jpg] }
-  - { layout: pair, images: [./images/41.jpg, ./images/42.jpg] }
+  - { layout: full, images: [./images/42.jpg] }
+  - { layout: pair, images: [./images/41.jpg, ./images/40.jpg] }
   - { layout: text, text: set }
   - { layout: pair, images: [./images/kit-opening.jpg, ./images/kit-steps.jpg] }
   - { layout: pair, images: [./images/kit-layout.jpg, ./images/kit-net.jpg] }
-  - { layout: center, images: [./images/43.gif] }
+  - { layout: center, images: [./images/43.webp] }
   - { layout: full, images: [./images/44.jpg] }
   - { layout: pair, images: [./images/45.jpg, ./images/46.jpg] }
   - { layout: text, text: comm }
-  - { layout: center, images: [./images/stickers.jpg] }
-  - { layout: center, images: [./images/47.gif] }
+  - { layout: center, backdrop: ink, images: [./images/47.webp] }
   - { layout: full, images: [./images/48.jpg] }
   - { layout: pair, images: [./images/store-front.jpg, ./images/store-entrance.jpg] }
   - { layout: center, images: [./images/laptop.png] }

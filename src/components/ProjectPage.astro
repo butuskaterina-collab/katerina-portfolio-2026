@@ -157,7 +157,7 @@ const sizes = {
             </div>
           </div>
         ) : (
-          <div class:list={['g-row grid', `g-${row.layout}`]}>
+          <div class:list={['g-row grid', `g-${row.layout}`]} data-backdrop={row.backdrop}>
             {row.images.map((img) => (
               <figure>
                 <Pic src={img} sizes={sizes[row.layout]} />
@@ -328,6 +328,15 @@ const sizes = {
   .g-row {
     row-gap: var(--page-gutter);
   }
+
+  .g-row[data-backdrop] {
+    background-color: var(--band);
+    box-shadow: 0 0 0 100vmax var(--band);
+    clip-path: inset(0 -100vmax);
+  }
+
+  [data-backdrop="ink"] { --band: #1d1d1d; }
+  [data-backdrop="charcoal"] { --band: #1e1e1e; }
 
   .g-full figure {
     grid-column: 1 / -1;

@@ -34,6 +34,7 @@ const projects = defineCollection({
             // text — текст из texts по ключу text; все тексты стоят справа, с 7-й колонки;
             // loop — несколько кадров сменяют друг друга по кругу, как гифка (во всю ширину)
             layout: z.enum(['full', 'pair', 'right', 'left', 'center', 'video', 'text', 'loop', 'tester']),
+            backdrop: z.enum(['ink', 'charcoal']).optional(),
             text: z.string().optional(),
             images: z.array(image()).default([]),
             youtube: z.string().optional(),

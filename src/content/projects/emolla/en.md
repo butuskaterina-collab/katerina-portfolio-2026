@@ -23,7 +23,11 @@ texts:
   packaging:
     label: 'Packaging'
     body: |-
-      Each package opens differently. The doll slides out in a tray, a paper band slips off the diary pouch, and two side panels unfold to reveal the introductory set.
+      Sometimes we keep a gift box longer than the gift itself. As children, we filled those boxes with everything we treasured, from pebbles to sticker collections.
+
+      I wanted the first encounter with emolla to bring back that feeling. The box unfolds like a dressing table mirror to reveal the doll at the centre, flanked by a diary and aroma sachets in their own compartments. The set is ready to give as a gift.
+
+      Everything still has a place after unboxing. Leave the case open on a shelf and, over time, build a collection of dolls, each in its own display case.
   box:
     label: '{01} Doll box'
     body: |-
