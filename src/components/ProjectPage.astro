@@ -336,8 +336,7 @@ const sizes = {
 
   .g-row[data-backdrop] {
     background-color: var(--band);
-    box-shadow: 0 0 0 100vmax var(--band);
-    clip-path: inset(0 -100vmax);
+    background-clip: content-box;
   }
 
   [data-backdrop="ink"] { --band: #1d1d1d; }
