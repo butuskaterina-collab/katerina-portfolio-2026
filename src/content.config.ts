@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 /*
   Проекты: src/content/projects/<slug>/ru.md — основной файл (галерея, год, ссылки, раздел),
   en.md рядом — только перевод текстов. Картинки — в <slug>/images/.
-  Раздел: 'projects' — вкладка «Проекты», 'texts' — визуальные исследования во вкладке «Тексты».
+  Раздел: 'projects' — вкладка «Проекты», 'texts' — визуальные исследования, archive — только в архиве.
 */
 const projects = defineCollection({
   loader: glob({ pattern: '*/{ru,en}.md', base: './src/content/projects' }),
@@ -23,7 +23,7 @@ const projects = defineCollection({
       // дальше — только в ru.md
       year: z.number().optional(),
       order: z.number().optional(),
-      section: z.enum(['projects', 'texts']).optional(),
+      section: z.enum(['projects', 'texts', 'archive']).optional(),
       cover: image().optional(),
       gallery: z
         .array(

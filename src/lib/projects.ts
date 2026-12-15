@@ -28,7 +28,7 @@ export async function getProject(slug: string, lang: Lang) {
 export type Project = Awaited<ReturnType<typeof getProject>>;
 
 /** Все проекты раздела по порядку */
-export async function getProjects(lang: Lang, section: 'projects' | 'texts' = 'projects') {
+export async function getProjects(lang: Lang, section: 'projects' | 'texts' | 'archive' = 'projects') {
   const entries = await getCollection('projects', (e) => e.id.endsWith('/ru') && e.data.section === section);
   const slugs = entries
     .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))

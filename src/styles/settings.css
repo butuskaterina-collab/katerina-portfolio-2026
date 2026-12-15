@@ -58,3 +58,8 @@ html {
     scroll-behavior: smooth;
   }
 }
+
+/* Независимый масштаб для навигации и метаданных на стыке сеток. */
+:root {
+  --ui-caption: clamp(11px, 8px + 0.45vw, 15px);
+}

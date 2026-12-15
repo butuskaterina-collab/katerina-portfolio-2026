@@ -8,9 +8,11 @@ export async function getStaticPaths() {
   // страницы есть у кейсов обоих разделов: «Проекты» и «Тексты» (визуальные исследования);
   // «Следующий» листает внутри своего раздела
   const groups = [await getProjects('ru', 'projects'), await getProjects('ru', 'texts')];
-  return groups.flatMap((all) =>
+  const archived = await getProjects('ru', 'archive');
+  const pages = groups.flatMap((all) =>
     all.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: all[i + 1] ?? (all.length > 1 ? all[0] : undefined) } })),
   );
+  return [...pages, ...archived.map((project) => ({ params: { slug: project.slug }, props: { project, next: undefined } }))];
 }
 
 const { project, next } = Astro.props;

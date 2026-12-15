@@ -10,7 +10,7 @@ interface Props {
 }
 const { lang, project: p, next } = Astro.props;
 // визуальные исследования живут в «Текстах» — туда и ведёт ссылка «назад»
-const back = p.section === 'texts' ? { href: '/texts/', label: t(lang, 'project.backTexts') } : { href: '/projects/', label: t(lang, 'project.back') };
+const back = p.section === 'archive' ? { href: '/archive/', label: t(lang, 'archive.title') } : p.section === 'texts' ? { href: '/texts/', label: t(lang, 'project.backTexts') } : { href: '/projects/', label: t(lang, 'project.back') };
 
 // ширина картинки на экране — для выбора нужного размера файла
 const sizes = {
@@ -238,6 +238,11 @@ const sizes = {
 
 <style>
   /* ——— шапка ——— */
+  .p-head .mono, .p-nav.mono {
+    font-size: var(--ui-caption);
+    overflow-wrap: anywhere;
+  }
+
   .p-head {
     padding-top: var(--ids__spacer-l);
     align-items: start;
@@ -537,8 +542,8 @@ const sizes = {
   /* ——— телефон: 6 колонок, ось — 2-я колонка ——— */
   @media (width < 768px) {
     .p-head {
-      padding-top: var(--ids__spacer-m);
-      row-gap: var(--ids__gap-l);
+      padding-top: min(32px, var(--ids__spacer-m));
+      row-gap: min(24px, var(--ids__gap-l));
     }
     .p-back {
       grid-column: 1 / -1;
