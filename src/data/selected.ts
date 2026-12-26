@@ -6,7 +6,6 @@ import pelevin from '../assets/covers/05.png';
 import husky from '../assets/covers/08.jpg';
 import geoda from '../assets/covers/03.jpg';
 import look from '../assets/covers/01.jpg';
-import mc from '../assets/covers/27.jpg';
 import qayaq from '../assets/covers/10.jpg';
 import aura from '../assets/covers/13.jpg';
 
@@ -29,6 +28,5 @@ export const selected: SelectedProject[] = [
   { slug: 'votive-objects', title: { ru: 'Votive Objects', en: 'Votive Objects' }, type: { ru: 'предметный дизайн', en: 'object design' }, year: 2025, cover: votive },
   { slug: 'pelevin', title: { ru: 'В. Ю. Пелевин', en: 'V. Pelevin' }, type: { ru: 'моушн-дизайн', en: 'motion design' }, year: 2024, cover: pelevin },
   { slug: 'geoda', title: { ru: 'жеода', en: 'geoda' }, type: { ru: 'леттеринг', en: 'lettering' }, year: 2025, cover: geoda },
-  { slug: 'mc', title: { ru: '.mс', en: '.mс' }, type: { ru: 'цифровой продукт', en: 'digital product' }, year: 2024, cover: mc },
   { slug: 'look', title: { ru: 'Лук сквозь века', en: 'The Bow Through the Ages' }, type: { ru: 'визуальное исследование', en: 'visual research' }, year: 2024, cover: look },
 ];

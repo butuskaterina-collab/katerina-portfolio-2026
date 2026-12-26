@@ -3,7 +3,7 @@ title: 'CG LAB: «Plushes» и «Вилли и Ника»'
 type: CGI
 year: 2024
 order: 24
-section: projects
+section: archive
 tags: [концепт-арт, игровой дизайн, иллюстрация]
 lead: >-
   Концепция и тех-арты транспорта для игры «Plushes» и стилистика дневников для «Вилли и Ники».
