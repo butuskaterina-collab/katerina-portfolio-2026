@@ -125,13 +125,14 @@ export const cv = {
     {
       company: 'Школа дизайна НИУ ВШЭ',
       companyEn: 'HSE Art and Design School',
-      role: { ru: 'менеджер проектов и арт-директор, проектная работа', en: 'project manager and art director, project-based' },
+      role: { ru: 'менеджер проектов и арт-директор по приглашению', en: 'project manager and art director on a per-project basis' },
       startDate: '2026-08-01',
-      years: { ru: 'с августа 2026', en: 'Aug 2026–present' },
+      years: { ru: 'август, сентябрь и декабрь 2026', en: 'Aug, Sep and Dec 2026' },
       points: [
-        { text: { ru: 'Помогала организовать и провести программу Школы дизайна на «Пикнике Афиши», Дне Питерской Вышки и новогодней ярмарке в ДК «Суббота».', en: 'Helped plan and run the school’s activities at Afisha Picnic, HSE St Petersburg Day and the New Year fair at DK Subbota.' }, roles: ['art', 'graphic'] },
-        { text: { ru: 'Координировала работу команды, готовила материалы для мастер-классов и согласовывала их изготовление с производством.', en: 'Coordinated the team, prepared workshop materials and worked with production vendors.' }, roles: ['art', 'graphic'] },
-        { text: { ru: 'Отвечала за визуальное оформление площадок и дизайн материалов для мастер-классов.', en: 'Directed the visual design of the event spaces and workshop materials.' }, roles: ['art', 'graphic', 'brand'] },
+        { text: { ru: 'На «Пикнике Афиши» соруководила проектом и отвечала за арт-дирекшн. Распределяла задачи, дорабатывала макеты трафаретов, составляла смету и согласовывала изготовление с подрядчиком.', en: 'Co-led the Afisha Picnic project and directed its visual design. Assigned tasks, refined stencil artwork, prepared the budget and coordinated production with the supplier.' }, roles: ['art', 'graphic', 'brand'] },
+        { text: { ru: 'Вместе с командой провела мастер-класс по трафаретной печати. В нём участвовали больше 100 гостей фестиваля. Из наших рисунков и надписей они собирали свои открытки формата А5.', en: 'Co-ran a stencil printing workshop for over 100 festival visitors. Participants combined our illustrations and lettering to print their own A5 postcards.' }, roles: ['art', 'graphic'] },
+        { text: { ru: 'Ко Дню Питерской Вышки координировала команду из шести человек. Вместе мы адаптировали мастер-класс и подготовили новую серию трафаретов для открыток.', en: 'Coordinated a team of six for HSE St Petersburg Day. We adapted the workshop and created a new set of postcard stencils.' }, roles: ['art', 'graphic'] },
+        { text: { ru: 'Для новогодней ярмарки в ДК «Суббота» в Комарове работала над оформлением площадки и готовила материалы для мастер-класса по созданию открыток формата А6.', en: 'Worked on the event space design and prepared materials for an A6 postcard workshop at the New Year fair at DK Subbota in Komarovo.' }, roles: ['art', 'graphic', 'brand'] },
       ],
     },
     {
