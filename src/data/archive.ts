@@ -76,7 +76,7 @@ const work: ArchiveItem[] = cv.experience.map((e) => {
     kind: 'work',
     title: { ru: e.company, en: e.companyEn ?? e.company },
     type: e.role,
-    date: `${period.slice(0, 4)}-01-01`,
+    date: e.startDate ?? `${period.slice(0, 4)}-01-01`,
     period: e.years,
   };
 });

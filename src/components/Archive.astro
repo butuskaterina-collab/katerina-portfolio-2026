@@ -167,6 +167,15 @@ import '../styles/page-head.css';
     color: var(--ids__text-secondary);
   }
 
+  [data-kind='work'] :global(.r-type) {
+    grid-column-end: -1;
+    white-space: normal;
+  }
+
+  [data-kind='work'] :global(.r-year) {
+    display: none;
+  }
+
   /* в инверсии название работы светлое, как у остальных строк */
   @media (hover: hover) and (pointer: fine) {
     [data-kind='work'] :global(.row:hover .r-title) {

@@ -123,6 +123,39 @@ export const cv = {
 
   experience: [
     {
+      company: 'Школа дизайна НИУ ВШЭ',
+      companyEn: 'HSE Art and Design School',
+      role: { ru: 'менеджер проектов и арт-директор, проектная работа', en: 'project manager and art director, project-based' },
+      startDate: '2026-08-01',
+      years: { ru: 'с августа 2026', en: 'Aug 2026–present' },
+      points: [
+        { text: { ru: 'Помогала организовать и провести программу Школы дизайна на «Пикнике Афиши», Дне Питерской Вышки и новогодней ярмарке в ДК «Суббота».', en: 'Helped plan and run the school’s activities at Afisha Picnic, HSE St Petersburg Day and the New Year fair at DK Subbota.' }, roles: ['art', 'graphic'] },
+        { text: { ru: 'Координировала работу команды, готовила материалы для мастер-классов и согласовывала их изготовление с производством.', en: 'Coordinated the team, prepared workshop materials and worked with production vendors.' }, roles: ['art', 'graphic'] },
+        { text: { ru: 'Отвечала за визуальное оформление площадок и дизайн материалов для мастер-классов.', en: 'Directed the visual design of the event spaces and workshop materials.' }, roles: ['art', 'graphic', 'brand'] },
+      ],
+    },
+    {
+      company: 'ИП Чой',
+      companyEn: 'CHOY',
+      role: { ru: 'арт-директор, бренд-дизайнер', en: 'art director, brand designer' },
+      startDate: '2026-10-01',
+      years: { ru: 'октябрь–декабрь 2026', en: 'Oct–Dec 2026' },
+      points: [
+        { text: { ru: 'Определила визуальное направление бренда и разработала гайдлайн по использованию фирменного стиля.', en: 'Set the brand’s visual direction and developed its style guide.' }, roles: ['brand', 'art'] },
+        { text: { ru: 'Разработала дизайн упаковки и рекламных материалов, подготовила макеты к печати.', en: 'Designed packaging and advertising materials and prepared print-ready files.' }, roles: ['graphic', 'brand', 'art'] },
+        { text: { ru: 'Создала фотобанк бренда с помощью генеративного ИИ.', en: 'Created a brand image library using generative AI.' }, roles: ['brand', 'art', 'digital'] },
+      ],
+    },
+    {
+      company: 'PrintMood',
+      role: { ru: 'графический дизайнер', en: 'graphic designer' },
+      startDate: '2026-09-01',
+      years: { ru: 'сентябрь–декабрь 2026', en: 'Sep–Dec 2026' },
+      points: [
+        { text: { ru: 'Разработала шаблоны для принтов на футболках и подготовила макеты для печати.', en: 'Designed T-shirt print templates and prepared the artwork for printing.' }, roles: ['graphic'] },
+      ],
+    },
+    {
       company: 'QAYAQ',
       role: { ru: 'креативный директор, менеджер', en: 'creative director, manager' },
       years: '2025–2026',
@@ -187,7 +220,7 @@ export const cv = {
         { text: { ru: 'Веду проекты сама — от брифа и концепции до финальной подготовки материалов.', en: 'I run projects on my own, from brief and concept to final delivery.' }, roles: ALL },
       ],
     },
-  ] as { company: string; companyEn?: string; role: L; years: string | L; points: Tagged[] }[],
+  ] as { company: string; companyEn?: string; role: L; startDate?: string; years: string | L; points: Tagged[] }[],
 
   education: [
     {
