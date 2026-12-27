@@ -9,6 +9,8 @@ lead: >-
 cover: ./images/01.jpg
 links:
   - { label: HSE Design, href: 'https://hsedesign.ru/project/001e1872a75b447ab02295480af32568' }
+  - { label: Behance, href: 'https://www.behance.net/gallery/255930045/Visual-research-Bow-through-the-ages' }
+  - { label: Dprofile, href: 'https://dprofile.ru/case/205366/vizualnoe-issledovanie-luk-skvoz-veka' }
 texts:
   about:
     label: О проекте
