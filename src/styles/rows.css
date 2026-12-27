@@ -156,3 +156,16 @@
     display: none;
   }
 }
+
+/* Главная: верхняя пара разворотов на листе из четырёх. */
+.r-thumb-look {
+  container-type: size;
+  background: black;
+}
+.r-thumb-look img {
+  inset: 50% auto auto 50%;
+  width: max(114%, 300cqh);
+  max-width: none;
+  height: auto;
+  transform: translate(-48.35%, -24%);
+}

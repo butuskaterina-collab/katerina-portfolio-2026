@@ -78,7 +78,7 @@ const ARCHIVE_TOTAL = ARCHIVE_PROJECTS;
         <li>
           <a class="row grid" href={localePath(lang, `/projects/${p.slug}/`)}>
             <span class="r-num mono muted">{String(i + 1).padStart(3, '0')}</span>
-            <span class="r-thumb" aria-hidden="true">
+            <span class:list={['r-thumb', { 'r-thumb-look': p.slug === 'look' }]} aria-hidden="true">
               <Image src={p.cover} alt="" width={720} widths={[360, 720]} sizes="(width < 768px) 0px, 25vw" loading="lazy" />
             </span>
             <span class="r-title">{typograph(p.title[lang])}</span>
