@@ -8,8 +8,6 @@ texts:
   about:
     label: About the project
     body: |-
-      The starting point was Africa, the theme of the academic year. Some of the earliest evidence of bow and arrow use comes from Africa. Across cultures, people used bows for hunting and defence, and the bow took on symbolic meanings in mythology and art.
-
       The research starts from the hypothesis that traditional physical activities lose popularity as new forms of leisure emerge. I used archery as a case study to trace how the uses of the bow changed and to examine its place in sport and culture today.
 
       The 128-page book has three chapters. The first traces the history of the bow from prehistory to the Renaissance. The second covers competitive archery. The third examines depictions of bows and archers in mythology and media.
