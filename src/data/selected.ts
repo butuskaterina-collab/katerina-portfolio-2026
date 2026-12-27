@@ -5,7 +5,7 @@ import votive from '../assets/covers/11.png';
 import pelevin from '../assets/covers/05.png';
 import husky from '../assets/covers/08.jpg';
 import geoda from '../assets/covers/03.jpg';
-import look from '../assets/covers/01.jpg';
+import look from '../assets/covers/look-home.jpg';
 import qayaq from '../assets/covers/10.jpg';
 import aura from '../assets/covers/13.jpg';
 

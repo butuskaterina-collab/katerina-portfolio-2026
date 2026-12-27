@@ -1,4 +1,5 @@
 ---
+import lookCard from '../assets/covers/look-card.jpg';
 import Pic from './Pic.astro';
 import { t, localePath, type Lang } from '../i18n/ui';
 import { getProjects } from '../lib/projects';
@@ -16,7 +17,7 @@ const ready = await getProjects(lang, 'projects');
 const readySlugs = new Set(ready.map((p) => p.slug));
 const research = ['визуальное исследование'];
 const cards = [
-  ...ready.map((p) => ({ slug: p.slug, title: p.title, type: p.type, year: p.year, cover: p.cover, href: localePath(lang, `/projects/${p.slug}/`) })),
+  ...ready.map((p) => ({ slug: p.slug, title: p.title, type: p.type, year: p.year, cover: p.slug === 'look' ? lookCard : p.cover, href: localePath(lang, `/projects/${p.slug}/`) })),
   ...selected
     .filter((s) => !readySlugs.has(s.slug) && !research.includes(s.type.ru))
     .map((s) => ({ slug: s.slug, title: typograph(s.title[lang]), type: s.type[lang], year: s.year, cover: s.cover, href: undefined })),
