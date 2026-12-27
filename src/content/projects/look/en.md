@@ -3,14 +3,16 @@ title: The Bow Through the Ages
 type: visual research
 tags: [book, layout, illustration]
 lead: >-
-  In The Bow Through the Ages, I traced how people used bows and how artists portrayed archers across different periods.
+  The Bow Through the Ages explores how the design of bows and arrows and the portrayal of archers have changed from antiquity to the present.
 texts:
   about:
     label: About the project
     body: |-
-      I wondered why people still practise archery. Over thousands of years, hunting methods, weapons and even ideas of leisure have changed. Yet the gesture of an athlete drawing a bow at a competition is already recognisable in rock paintings.
+      The starting point was Africa, the theme of the academic year. Some of the earliest evidence of bow and arrow use comes from Africa. Across cultures, people used bows for hunting and defence, and the bow took on symbolic meanings in mythology and art.
 
-      The 128-page book has three parts. The first brings together hunting and battle scenes from prehistory to the Renaissance. The second traces the emergence of competitive archery. The third explores the qualities that myths and contemporary media attribute to archers.
+      The research starts from the hypothesis that traditional physical activities lose popularity as new forms of leisure emerge. I used archery as a case study to trace how the uses of the bow changed and to examine its place in sport and culture today.
+
+      The 128-page book has three chapters. The first traces the history of the bow from prehistory to the Renaissance. The second covers competitive archery. The third examines depictions of bows and archers in mythology and media.
   colon:
     label: Navigation
     body: |-
