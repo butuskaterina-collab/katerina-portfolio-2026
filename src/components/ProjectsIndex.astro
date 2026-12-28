@@ -42,13 +42,20 @@ import '../styles/page-head.css';
   </header>
 
   <div class="filters mono" hidden>
+    <div class="filter-bar grid">
+      {filters.map(f => (
+        <button type="button" class="toggle" name={f.key} value="" data-default={f.all}
+          aria-expanded="false" aria-controls={'choices-' + f.key}>{f.all}</button>
+      ))}
+      <button type="button" class="reset">{ru ? 'Сбросить' : 'Reset'}</button>
+    </div>
     {filters.map(f => (
-      <select name={f.key} aria-label={f.label}>
-        <option value="">{f.all}</option>
-        {f.values.map(v => <option value={v}>{v}</option>)}
-      </select>
+      <div class="choices grid" id={'choices-' + f.key} role="group" aria-label={f.label} hidden>
+        {['', ...f.values].map(v => (
+          <button type="button" value={v} aria-pressed="false">{v || f.all}</button>
+        ))}
+      </div>
     ))}
-    <button type="button">{ru ? 'Сбросить' : 'Reset'}</button>
   </div>
   <ol class="cards grid">
     {
@@ -76,8 +83,17 @@ import '../styles/page-head.css';
 <script>
   const root = document.querySelector('.projects')!;
   const bar = root.querySelector<HTMLElement>('.filters')!;
-  const [type, tag] = bar.querySelectorAll('select');
-  const reset = bar.querySelector('button')!;
+  const toggles = Array.from(bar.querySelectorAll<HTMLButtonElement>('.toggle'));
+  const [type, tag] = toggles;
+  const reset = bar.querySelector<HTMLButtonElement>('.reset')!;
+  const panel = (input: HTMLButtonElement) => document.getElementById(input.getAttribute('aria-controls')!)!;
+  const choices = (input: HTMLButtonElement) => Array.from(panel(input).querySelectorAll('button'));
+  function openPanel(active?: HTMLButtonElement) {
+    for (const input of toggles) {
+      panel(input).hidden = input !== active;
+      input.setAttribute('aria-expanded', String(input === active));
+    }
+  }
   const items = Array.from(root.querySelectorAll<HTMLElement>('.card'), el => ({
     el, type: el.dataset.type, tags: JSON.parse(el.dataset.tags!) as string[],
   }));
@@ -85,7 +101,12 @@ import '../styles/page-head.css';
     const url = new URL(location.href);
     for (const input of [type, tag]) {
       if (!save) input.value = url.searchParams.get(input.name) || '';
-      if (!input.value) input.value = '';
+      const options = choices(input);
+      if (!options.some(o => o.value === input.value)) input.value = '';
+      input.textContent = input.value || input.dataset.default!;
+      for (const option of options) {
+        option.setAttribute('aria-pressed', String(option.value === input.value));
+      }
       if (input.value) url.searchParams.set(input.name, input.value);
       else url.searchParams.delete(input.name);
     }
@@ -96,17 +117,34 @@ import '../styles/page-head.css';
         (!!tag.value && !item.tags.includes(tag.value));
       if (!item.el.hidden) item.el.querySelector('.card-meta .muted')!.textContent = String(++count).padStart(3,'0');
     }
-    for (const opt of tag.options) opt.disabled = !!opt.value && !items.some(i =>
+    for (const opt of choices(tag)) opt.hidden = !!opt.value && !items.some(i =>
       (!type.value || i.type === type.value) && i.tags.includes(opt.value));
     reset.disabled = !type.value && !tag.value;
     root.querySelector('.page-count')!.textContent = '(' + String(count).padStart(2,'0') + ')';
     root.querySelector<HTMLElement>('.empty')!.hidden = count > 0;
   }
-  bar.onchange = (event) => {
-    if (event.target === type && !items.some(i => (!type.value || i.type === type.value) && i.tags.includes(tag.value))) tag.value = '';
-    apply(true);
+  for (const input of toggles) {
+    input.onclick = () => {
+      const opening = panel(input).hidden;
+      openPanel(opening ? input : undefined);
+      if (opening) panel(input).querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    };
+    for (const option of choices(input)) {
+      option.onclick = () => {
+        input.value = option.value;
+        if (input === type && !items.some(i => (!type.value || i.type === type.value) && i.tags.includes(tag.value))) tag.value = '';
+        openPanel();
+        apply(true);
+        input.focus();
+      };
+    }
+  }
+  bar.onkeydown = event => {
+    if (event.key !== 'Escape') return;
+    toggles.find(input => !panel(input).hidden)?.focus();
+    openPanel();
   };
-  reset.onclick = () => { type.value = tag.value = ''; apply(true); type.focus(); };
+  reset.onclick = () => { type.value = tag.value = ''; openPanel(); apply(true); type.focus(); };
   window.addEventListener('pageshow', () => apply(false));
   apply(false);
   bar.hidden = false;
@@ -114,33 +152,44 @@ import '../styles/page-head.css';
 
 <style>
   .projects [hidden] { display: none; }
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--ids__spacer-s);
-    margin-top: var(--ids__spacer-l);
+  .filters { margin-top: var(--ids__spacer-l); }
+  .filter-bar, .choices {
+    align-items: baseline;
     padding-block: var(--ids__gap-s);
-    border-block: var(--ids__border-width-s) solid var(--ids__border);
+    border-bottom: var(--ids__border-width-s) solid var(--ids__border);
   }
-  .filters :is(select, button) {
+  .filter-bar { border-top: var(--ids__border-width-s) solid var(--ids__border); }
+  .filters button {
     font: inherit;
     text-transform: inherit;
     letter-spacing: inherit;
     background: transparent;
     color: inherit;
     border: 0;
-    border-radius: 0;
     padding: .5em 0;
+    text-align: left;
+    justify-self: start;
+    overflow-wrap: anywhere;
     max-width: 100%;
     cursor: pointer;
+    text-underline-offset: .25em;
+    text-decoration-thickness: var(--ids__border-width-s);
   }
-  .filters button { margin-left: auto; }
-  .filters button:disabled { color: var(--ids__text-caption); cursor: default; }
-  .filters button:enabled:hover { text-decoration: underline; }
+  .toggle { grid-column: span 4; }
+  .toggle::after { content: ' +'; }
+  .toggle[aria-expanded="true"]::after { content: ' −'; }
+  .filters .reset { grid-column: -3 / -1; justify-self: end; }
+  .filters .reset:disabled { color: var(--ids__text-caption); cursor: default; }
+  .choices button { grid-column: span 3; }
+  .filters button:enabled:hover, .choices [aria-pressed="true"], .toggle[aria-expanded="true"] {
+    text-decoration-line: underline;
+  }
+  @media (width < 1024px) {
+    .choices button { grid-column: span 4; }
+  }
   @media (width < 768px) {
-    .filters { gap: var(--ids__gap-s); }
-    .filters select { width: 100%; }
+    .toggle { grid-column: span 2; }
+    .choices button { grid-column: span 3; }
   }
   .cards {
     margin: var(--ids__spacer-l) 0 0;
