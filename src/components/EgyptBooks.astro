@@ -1,0 +1,110 @@
+---
+const {lang} = Astro.props;
+const ru = lang === 'ru';
+const names = ru ? ['Амулеты','Заклинания','Ритуалы'] : ['Amulets','Spells','Rituals'];
+const captions = ru ? ['Контуры амулетов из первой книги наложены друг на друга.', 'Линия повторяет начертание одного из заклинаний.', 'Рисунок воспроизводит знак календарного дня, благоприятного для проведения ритуалов.'] : ['The outlines of amulets from the first volume overlap.', 'The line traces the written form of a spell.', 'The drawing depicts a calendar day considered auspicious for rituals.'];
+---
+<section class="jackets grid">
+  <h2 class="mono">{ru?'Суперобложки':'Dust jackets'}</h2>
+  <div class="stage">
+    <button type="button" class="turn" aria-label={ru?'Повернуть книгу':'Turn the book'}>
+      <span class="volume">
+        {names.map((name,i)=><span class="faces" hidden={i!==0}>
+          <img draggable="false" class="front" src={'/egypt/front'+i+'.png'} alt={name}/>
+          <img draggable="false" class="back" src={'/egypt/back'+i+'.jpg'} alt={ru?'Оборот':'Back'}/>
+        </span>)}
+        <span class="edge"></span><span class="edge spine"></span>
+      </span>
+    </button>
+  </div>
+  <div class="copy">
+    <div class="options mono">{names.map((name,i)=><button type="button" aria-pressed={i===0}>{['I','II','III'][i]}  {name}</button>)}</div>
+    <div aria-live="polite">{captions.map((c,i)=><p hidden={i!==0}>{c}</p>)}</div>
+    <button class="flip mono" type="button">↻ {ru?'Повернуть':'Rotate'}</button>
+  </div>
+</section>
+<div class="spreads">
+  {Array.from({length:8},(_,i)=><img loading="lazy" src={'/egypt/spread'+i+'.jpg'} alt={ru?'Разворот книги «Амулеты»':'Amulets spread'} hidden={i!==0}/>)}
+  <button type="button" class="mono play" data-play={ru?'Продолжить':'Play'} data-pause={ru?'Пауза':'Pause'}>{ru?'Пауза':'Pause'}</button>
+</div>
+<script>
+const stage=document.querySelector<HTMLElement>('.jackets');
+if(stage){
+ const turn=stage.querySelector<HTMLButtonElement>('.turn')!;
+ const volume=turn.querySelector<HTMLElement>('.volume')!;
+ let angle=-14, start=0, base=0, dragged=false;
+ function rotate(n:number,live=false){
+   angle=n;
+   volume.style.transitionDuration=live?'0s':'';
+   volume.style.transform='rotateY('+angle+'deg)';
+ }
+ const flip=()=>rotate(Math.round(angle/180)*180+180);
+ stage.querySelector<HTMLButtonElement>('.flip')!.onclick=flip;
+ turn.onclick=e=>{if(!dragged || !e.detail)flip();dragged=false};
+ turn.onpointerdown=e=>{
+   if(!e.isPrimary)return;
+   turn.setPointerCapture(e.pointerId);
+   dragged=false;start=e.clientX;base=angle;
+ };
+ turn.onpointermove=e=>{
+   if(!turn.hasPointerCapture(e.pointerId))return;
+   const dx=e.clientX-start;
+   if(Math.abs(dx)>4)dragged=true;
+   if(dragged)rotate(base+dx*1.25,true);
+ };
+ turn.onlostpointercapture=()=>{if(dragged)rotate(Math.round(angle/180)*180)};
+ const options=stage.querySelectorAll<HTMLButtonElement>('.options button');
+ options.forEach((btn,i)=>btn.onclick=()=>{
+   options.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   stage.querySelectorAll<HTMLElement>('.faces').forEach((el,j)=>el.hidden=i!==j);
+   stage.querySelectorAll('p').forEach((el,j)=>el.hidden=i!==j);
+   rotate(Math.round(angle/360)*360-14);
+ });
+ const frame=document.querySelector<HTMLElement>('.spreads')!;
+ const play=frame.querySelector('button')!;
+ const pages=frame.querySelectorAll('img');
+ let index=0,visible=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer=0;
+ function sync(){
+   clearInterval(timer);
+   play.textContent=playing?play.dataset.pause!:play.dataset.play!;
+   if(playing&&visible&&!document.hidden)timer=window.setInterval(()=>{
+     const next=(index+1)%pages.length;
+     if(!pages[next].naturalWidth)return;
+     pages[index].hidden=true;pages[next].hidden=false;index=next;
+   },2200);
+ }
+ play.onclick=()=>{playing=!playing;sync()};
+ document.addEventListener('visibilitychange',sync);
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   if(visible)pages.forEach(p=>p.loading='eager');
+   sync();
+ }).observe(frame);
+}
+</script>
+<style>
+[hidden]{display:none!important}
+.jackets{align-items:center;margin-block:var(--ids__spacer-l);row-gap:var(--page-gutter)}
+h2{grid-column:span 3;align-self:start;margin:0;font-weight:400}
+.stage{grid-column:span 3;perspective:950px;display:grid;place-items:center}
+.copy{grid-column:span 6}
+button{background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit;text-transform:inherit;letter-spacing:inherit}
+button:hover,button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.24em}
+.options{display:flex;flex-wrap:wrap;gap:.5em 1.5em}
+.copy p{margin:1em 0;max-width:34ch;min-height:3.9em}
+.turn,.volume,.faces{transform-style:preserve-3d}
+.turn{width:min(78%,205px);aspect-ratio:757/1223;touch-action:pan-y;cursor:grab;user-select:none}
+.turn:active{cursor:grabbing}
+.volume{display:block;position:relative;height:100%;transform:rotateY(-14deg);transition:transform .55s ease}
+.faces,.faces img,.edge{position:absolute;inset:0;width:100%;height:100%}
+.faces img{backface-visibility:hidden;box-shadow:0 7px 18px #20160822}
+.front{transform:translateZ(4px)}
+.back{transform:rotateY(180deg) translateZ(4px)}
+.edge{width:8px;background:repeating-linear-gradient(90deg,#ccc6b9,#faf6ed 2px);left:100%;transform:translateX(-50%) rotateY(90deg)}
+.spine{left:0;background:#d2c6ac}
+.spreads{margin-inline:var(--page-margin);background:#191919;position:relative;display:grid;place-items:center;padding:clamp(28px,4vw,76px) 0}
+.spreads img{width:min(60%,940px);height:auto;aspect-ratio:1440/1259}
+.play{position:absolute;right:1em;bottom:.65em;color:#eee}
+@media(width<768px){h2,.copy{grid-column:1/-1}.stage{grid-column:1/-1}.turn{width:145px}.spreads img{width:92%}.spreads{padding:1em 0 2em}.copy p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.volume{transition:none}}
+</style>

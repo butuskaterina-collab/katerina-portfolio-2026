@@ -1,4 +1,5 @@
 ---
+import EgyptBooks from './EgyptBooks.astro';
 import Pic from './Pic.astro';
 import { t, localePath, type Lang } from '../i18n/ui';
 import type { Project } from '../lib/projects';
@@ -68,6 +69,7 @@ const sizes = {
   <div class="p-gallery">
     {
       p.gallery.map((row) => {
+        if (p.slug === 'egypt-amulets' && row.layout === 'text' && row.text === 'jackets') return <EgyptBooks lang={lang} />;
         if (row.layout === 'text') {
           const txt = row.text ? p.texts[row.text] : undefined;
           if (!txt) return null;
@@ -157,7 +159,7 @@ const sizes = {
             </div>
           </div>
         ) : (
-          <div class:list={['g-row grid', `g-${row.layout}`]} data-backdrop={row.backdrop}>
+          <div class:list={['g-row grid', `g-${row.layout}`]} data-backdrop={row.backdrop} data-egypt={p.slug === 'egypt-amulets' ? row.text : undefined}>
             {row.images.map((img) => (
               <figure>
                 <Pic src={img} sizes={sizes[row.layout]} />
@@ -237,6 +239,9 @@ const sizes = {
 </script>
 
 <style>
+.g-row[data-egypt="candle"] figure:first-child :global(img){filter:saturate(.32) sepia(.04) brightness(1.02)}
+.g-row[data-egypt="candle"] figure:last-child :global(img){filter:saturate(.14) sepia(.04)}
+.g-row[data-egypt="paper"] figure :global(img){filter:saturate(.09) sepia(.045) brightness(1.06)}
   /* ——— шапка ——— */
   .p-head .mono, .p-nav.mono {
     font-size: var(--ui-caption);
