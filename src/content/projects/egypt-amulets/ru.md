@@ -36,7 +36,5 @@ gallery:
   - { layout: full, images: [./images/19.jpg] }
   - { layout: pair, images: [./images/20.jpg, ./images/21.jpg] }
   - { layout: full, images: [./images/22.jpg] }
-  - { layout: full, images: [./images/23.jpg] }
   - { layout: video, youtube: 1AMW6nvyaf8 }
-  - { layout: center, images: [./images/24.jpg] }
 ---
